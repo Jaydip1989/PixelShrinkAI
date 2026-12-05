@@ -1,12 +1,13 @@
 <section
   id="about"
-  class="golden-about-section relative isolate overflow-hidden border-t border-[#D4A64A]/50 px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-10"
+  class="golden-about-section relative isolate overflow-hidden border-t border-[#D4A64A]/50 px-5 py-14
+  text-[var(--text-primary)] transition-colors duration-300 sm:px-8 sm:py-20 lg:px-10"
 >
   <div aria-hidden="true" class="about-atmosphere pointer-events-none absolute inset-0"></div>
 
   <div class="relative z-10 mx-auto max-w-6xl">
     <div class="mx-auto max-w-3xl text-center">
-      <p class="text-xs font-bold uppercase tracking-[.18em] text-[#FFD34D]">
+      <p class="text-xs font-bold uppercase tracking-[.18em] text-[#B7791F] dark:text-[#FFD34D]">
         About PixelShrinkAI
       </p>
 
@@ -15,7 +16,7 @@
         <span class="about-heading-accent">Made Simple.</span>
       </h2>
 
-      <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#C0CDE0] sm:text-base">
+      <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[var(--text-secondary)] sm:text-base">
         PixelShrinkAI brings essential image tools together in one accessible
         workspace. Our goal is to make working with images simpler, faster and
         more convenient for creators, students, professionals and everyone in
@@ -62,6 +63,13 @@
       linear-gradient(180deg, #040A16 0%, #090F1D 100%);
   }
 
+  :root:not(.dark) .golden-about-section {
+    background:
+      radial-gradient(ellipse 55% 75% at 50% 0%, rgba(255,183,52,.16), transparent 78%),
+      radial-gradient(ellipse 35% 85% at 0% 65%, rgba(37,99,235,.10), transparent 78%),
+      linear-gradient(180deg, #F8FAFF 0%, #E8F0FC 100%);
+  }
+
   .about-heading-accent {
     color: #FFC83D;
     background: linear-gradient(100deg, #FFE58D 0%, #FFC43D 48%, #F5A900 100%);
@@ -82,6 +90,16 @@
     box-shadow:
       0 0 18px rgba(255,184,55,.08),
       inset 0 1px 0 rgba(255,239,190,.12);
+    transition: background .3s ease, color .3s ease;
+  }
+
+  :root:not(.dark) .about-card {
+    background:
+      radial-gradient(ellipse 90% 65% at 50% 0%, rgba(255,205,104,.18), transparent 76%),
+      linear-gradient(145deg, rgba(255,255,255,.94), rgba(235,242,252,.88));
+    box-shadow:
+      0 0 18px rgba(212,160,55,.09),
+      inset 0 1px 0 rgba(255,255,255,.9);
   }
 
   .about-number {
@@ -93,10 +111,18 @@
     letter-spacing: .16em;
   }
 
+  :root:not(.dark) .about-number {
+    color: #B7791F;
+  }
+
   .about-card h3 {
     color: #FFFFFF;
     font-size: 17px;
     font-weight: 800;
+  }
+
+  :root:not(.dark) .about-card h3 {
+    color: var(--text-primary);
   }
 
   .about-card p {
@@ -106,9 +132,13 @@
     line-height: 1.8;
   }
 
+  :root:not(.dark) .about-card p {
+    color: var(--text-secondary);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .about-card {
-      transition: border-color .25s ease, box-shadow .25s ease;
+      transition: border-color .25s ease, box-shadow .25s ease, background .3s ease;
     }
 
     .about-card:hover {

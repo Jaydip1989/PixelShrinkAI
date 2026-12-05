@@ -4,7 +4,10 @@
   type="button"
   aria-label="Change theme"
   title="Change theme"
-  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white/70 text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D49B2E]/60 hover:text-[#B7791F] dark:border-slate-700 dark:bg-slate-800/70 dark:text-[#FFD978] dark:hover:border-[#D49B2E]/60"
+  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200
+  bg-white/70 text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5
+  hover:border-[#D49B2E]/60 hover:text-[#B7791F] dark:border-slate-700 dark:bg-slate-800/70
+  dark:text-[#FFD978] dark:hover:border-[#D49B2E]/60"
 >
   <span id="theme-icon" aria-hidden="true" class="text-lg">💻</span>
 </button>
@@ -23,7 +26,7 @@
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
 
-  function applyTheme(theme: Theme) {
+  function applyTheme(theme: Theme, savePreference = true) {
     currentTheme = theme;
 
     const isDark =
@@ -43,7 +46,9 @@
 
     button?.setAttribute("title", `Theme: ${theme}`);
 
-    localStorage.setItem("theme", theme);
+    if (savePreference) {
+      localStorage.setItem("theme", theme);
+    }
   }
 
   const savedTheme = localStorage.getItem("theme");
@@ -56,7 +61,7 @@
     currentTheme = savedTheme;
   }
 
-  applyTheme(currentTheme);
+  applyTheme(currentTheme, false);
 
   button?.addEventListener("click", () => {
     const currentIndex = themes.indexOf(currentTheme);

@@ -53,7 +53,7 @@ export default function UploadView({
                     flex-col
                     items-center
                     border-b
-                    border-slate-200
+                    border-[var(--border-default)]
                     px-8
                     py-5
                     pb-6
@@ -94,12 +94,12 @@ export default function UploadView({
                 </div>
 
                 {/* Title */}
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="text-3xl font-bold text-[var(--text-primary)]">
                     {isConverter ? "Upload File" : "Upload Image"}
                 </h2>
 
                 {/* Subtitle */}
-                <p className="mt-3 text-center leading-6 text-slate-600 dark:text-slate-300">
+                <p className="mt-3 text-center leading-6 text-[var(--text-secondary)]">
                     {isConverter
                         ? uploadDescription ??
                         "Select a file or drag and drop here"
@@ -120,12 +120,14 @@ export default function UploadView({
                             key={type}
                             className="
                                 rounded-full
-                                bg-blue-100
+                                border
+                                border-[var(--border-gold)]
+                                bg-[var(--gold-glow)]
                                 px-3
                                 py-1
                                 text-sm
                                 font-medium
-                                text-blue-700
+                                text-[var(--gold-primary)]
                             "
                         >
                             {type}

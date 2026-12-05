@@ -1,20 +1,24 @@
+
 <section
   id="contact"
-  class="golden-contact-section relative isolate overflow-hidden border-t border-[#D4A64A]/50 px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-10"
+  class="golden-contact-section relative isolate overflow-hidden border-t border-[#D4A64A]/50 px-5 py-14 text-[var(--text-primary)] transition-colors duration-300 sm:px-8 sm:py-20 lg:px-10"
 >
-  <div aria-hidden="true" class="contact-atmosphere pointer-events-none absolute inset-0"></div>
+  <div
+    aria-hidden="true"
+    class="contact-atmosphere pointer-events-none absolute inset-0"
+  ></div>
 
   <div class="relative z-10 mx-auto max-w-4xl text-center">
-    <p class="text-xs font-bold uppercase tracking-[.18em] text-[#FFD34D]">
+    <p class="contact-eyebrow text-xs font-bold uppercase tracking-[.18em]">
       Contact PixelShrinkAI
     </p>
 
-    <h2 class="mt-3 text-3xl font-extrabold tracking-[-.045em] sm:text-4xl lg:text-5xl">
+    <h2 class="contact-heading mt-3 text-3xl font-extrabold tracking-[-.045em] sm:text-4xl lg:text-5xl">
       Let's Build Something
       <span class="contact-heading-accent">Better.</span>
     </h2>
 
-    <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#C0CDE0] sm:text-base">
+    <p class="contact-description mx-auto mt-5 max-w-2xl text-sm leading-7 sm:text-base">
       Have a question, suggestion or feedback? We'd love to hear from you.
       Get in touch with the PixelShrinkAI team.
     </p>
@@ -27,54 +31,118 @@
         </svg>
       </div>
 
-      <p class="text-xs font-bold uppercase tracking-[.16em] text-[#FFD34D]">
+      <p class="contact-eyebrow text-xs font-bold uppercase tracking-[.16em]">
         Professional Enquiries
       </p>
 
       <a
-        href="mailto:hello@pixelshrinkai.com"
-        class="mt-4 inline-block break-all text-lg font-extrabold text-white transition-colors hover:text-[#FFD978] sm:text-2xl"
+        class="contact-email mt-4 inline-block break-all text-lg font-extrabold transition-colors sm:text-2xl"
       >
         hello@pixelshrinkai.com
       </a>
 
-      <p class="mt-3 text-xs leading-6 text-[#AEBED4]">
+      <p class="contact-muted mt-3 text-xs leading-6">
         For general enquiries, feedback and business communication.
       </p>
 
-      <a
-        href="mailto:hello@pixelshrinkai.com"
-        class="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-[#D4A64A]/60 bg-gradient-to-r from-[#F5B942]/15 to-[#D99523]/10 px-6 py-3 text-sm font-bold text-[#FFE18A] transition-all duration-300 hover:border-[#FFD978] hover:shadow-[0_0_20px_rgba(245,185,66,0.18)]"
-      >
-        Send Us an Email
-        <svg
-          aria-hidden="true"
-          class="h-4 w-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+      <div class="mt-6">
+        <details
+          id="email-provider-selector"
+          class="email-provider-selector relative inline-block"
         >
-          <path d="M7 17 17 7M7 7h10v10" />
-        </svg>
-      </a>
+          <summary
+            class="inline-flex cursor-pointer list-none items-center justify-center gap-2 rounded-full border border-[#D4A64A]/60 bg-gradient-to-r from-[#F5B942]/15 to-[#D99523]/10 px-6 py-3 text-sm font-bold text-[#B7791F] transition-all duration-300 hover:border-[#FFD978] hover:shadow-[0_0_20px_rgba(245,185,66,0.18)] dark:text-[#FFE18A]"
+          >
+            Send Us an Email
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </summary>
+
+          <div class="absolute bottom-full left-1/2 z-30 mb-3 w-60 -translate-x-1/2 rounded-xl border border-[#D4A64A]/50 bg-white p-2 shadow-xl dark:bg-[#101B2D]">
+            <p class="px-3 py-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              Choose your email provider
+            </p>
+
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=hello%40pixelshrinkai.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800"
+            >
+              Gmail
+            </a>
+
+            <a
+              href="https://compose.mail.yahoo.com/?to=hello%40pixelshrinkai.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800"
+            >
+              Yahoo Mail
+            </a>
+
+            <a
+              href="https://outlook.live.com/mail/0/deeplink/compose?to=hello%40pixelshrinkai.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800"
+            >
+              Outlook / Hotmail
+            </a>
+
+            <button type="button" id="copy-contact-email">
+              Copy email address
+            </button>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
+  /* --------------------------------
+     LIGHT THEME — DEFAULT
+  -------------------------------- */
+
   .golden-contact-section {
     background:
-      radial-gradient(ellipse 55% 80% at 50% 0%, rgba(255,183,52,.13), transparent 78%),
-      radial-gradient(ellipse 35% 85% at 100% 70%, rgba(37,99,235,.13), transparent 78%),
-      linear-gradient(180deg, #040A16 0%, #090F1D 100%);
+      radial-gradient(
+        ellipse 55% 80% at 50% 0%,
+        rgba(255, 183, 52, .13),
+        transparent 78%
+      ),
+      radial-gradient(
+        ellipse 35% 85% at 100% 70%,
+        rgba(37, 99, 235, .13),
+        transparent 78%
+      ),
+      linear-gradient(180deg, #F5F8FF 0%, #E5EEFC 100%);
+  }
+
+  .contact-eyebrow {
+    color: #B7791F;
+  }
+
+  .contact-heading {
+    color: #0F172A;
+  }
+
+  .contact-description {
+    color: #475569;
   }
 
   .contact-heading-accent {
     color: #FFC83D;
-    background: linear-gradient(100deg, #FFE58D 0%, #FFC43D 48%, #F5A900 100%);
+    background: linear-gradient(
+      100deg,
+      #FFE58D 0%,
+      #FFC43D 48%,
+      #F5A900 100%
+    );
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -82,14 +150,23 @@
 
   .contact-card {
     padding: 30px 22px;
-    border: 1px solid rgba(220,169,65,.65);
+    border: 1px solid rgba(220, 169, 65, .65);
     border-radius: 22px;
     background:
-      radial-gradient(ellipse 90% 65% at 50% 0%, rgba(255,205,104,.15), transparent 76%),
-      linear-gradient(145deg, rgba(255,255,255,.065), rgba(5,13,28,.65));
+      radial-gradient(
+        ellipse 90% 65% at 50% 0%,
+        rgba(255, 205, 104, .15),
+        transparent 76%
+      ),
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, .88),
+        rgba(237, 243, 253, .88)
+      );
     box-shadow:
-      0 0 25px rgba(255,184,55,.10),
-      inset 0 1px 0 rgba(255,239,190,.15);
+      0 0 25px rgba(255, 184, 55, .10),
+      inset 0 1px 0 rgba(255, 239, 190, .45);
+    transition: background .3s ease, box-shadow .3s ease;
   }
 
   .contact-icon {
@@ -99,15 +176,130 @@
     align-items: center;
     justify-content: center;
     margin: 0 auto 22px;
-    border: 1px solid rgba(212,166,74,.45);
+    border: 1px solid rgba(212, 166, 74, .45);
     border-radius: 17px;
-    background: rgba(245,185,66,.10);
-    color: #FFD34D;
+    background: rgba(245, 185, 66, .10);
+    color: #B7791F;
+  }
+
+  /* Light theme: clearer provider-menu hover */
+  :root:not(.dark) .email-provider-selector a:hover,
+  :root:not(.dark) .email-provider-selector button:hover {
+    background: #FFF1CC;
+    color: #854D0E;
+    box-shadow: inset 0 0 0 1px rgba(212, 155, 46, 0.45);
+  }
+
+  /* Light theme: keyboard accessibility */
+  :root:not(.dark) .email-provider-selector a:focus-visible,
+  :root:not(.dark) .email-provider-selector button:focus-visible {
+    outline: 2px solid #D49B2E;
+    outline-offset: 2px;
+  }
+
+  /* Smooth hover transition */
+  .email-provider-selector a,
+  .email-provider-selector button {
+    transition: background-color 180ms ease, color 180ms ease,
+      box-shadow 180ms ease;
   }
 
   .contact-icon svg {
     width: 27px;
     height: 27px;
+  }
+
+  .contact-email {
+    color: #0F172A;
+  }
+
+  .contact-email:hover {
+    color: #B7791F;
+  }
+
+  .contact-muted {
+    color: #64748B;
+  }
+
+  .contact-button {
+    color: #8A5A12;
+  }
+
+  .contact-button:hover {
+    color: #70440A;
+  }
+
+  /* --------------------------------
+     DARK THEME
+     :global is important for Astro CSS
+  -------------------------------- */
+
+  :global(.dark) .golden-contact-section {
+    background:
+      radial-gradient(
+        ellipse 55% 80% at 50% 0%,
+        rgba(255, 183, 52, .13),
+        transparent 78%
+      ),
+      radial-gradient(
+        ellipse 35% 85% at 100% 70%,
+        rgba(37, 99, 235, .13),
+        transparent 78%
+      ),
+      linear-gradient(180deg, #040A16 0%, #090F1D 100%);
+  }
+
+  :global(.dark) .contact-eyebrow {
+    color: #FFD34D;
+  }
+
+  :global(.dark) .contact-heading {
+    color: #F8FAFC;
+  }
+
+  :global(.dark) .contact-description {
+    color: #C0CDE0;
+  }
+
+  :global(.dark) .contact-card {
+    background:
+      radial-gradient(
+        ellipse 90% 65% at 50% 0%,
+        rgba(255, 205, 104, .15),
+        transparent 76%
+      ),
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, .065),
+        rgba(5, 13, 28, .85)
+      );
+    box-shadow:
+      0 0 25px rgba(255, 184, 55, .10),
+      inset 0 1px 0 rgba(255, 239, 190, .15);
+  }
+
+  :global(.dark) .contact-icon {
+    color: #FFD34D;
+  }
+
+  :global(.dark) .contact-email {
+    color: #F8FAFC;
+  }
+
+  :global(.dark) .contact-email:hover {
+    color: #FFD978;
+  }
+
+  :global(.dark) .contact-muted {
+    color: #AEBED4;
+  }
+
+  :global(.dark) .contact-button {
+    color: #FFE18A;
+  }
+
+  :global(.dark) .contact-button:hover {
+    color: #FFD978;
   }
 
   @media (min-width: 640px) {
@@ -116,3 +308,47 @@
     }
   }
 </style>
+
+<script>
+  const emailProviderSelector = document.getElementById(
+    "email-provider-selector"
+  ) as HTMLDetailsElement | null;
+
+  const copyEmailButton = document.getElementById("copy-contact-email");
+
+  // Close the provider menu when clicking anywhere outside it.
+  document.addEventListener("click", (event) => {
+    if (
+      emailProviderSelector?.open &&
+      event.target instanceof Node &&
+      !emailProviderSelector.contains(event.target)
+    ) {
+      emailProviderSelector.removeAttribute("open");
+    }
+  });
+
+  // Close the provider menu when pressing Escape.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && emailProviderSelector?.open) {
+      emailProviderSelector.removeAttribute("open");
+    }
+  });
+
+  // Copy the contact email address.
+  copyEmailButton?.addEventListener("click", async () => {
+    const email = "hello@pixelshrinkai.com";
+
+    try {
+      await navigator.clipboard.writeText(email);
+
+      copyEmailButton.textContent = "Email address copied! ✓";
+
+      setTimeout(() => {
+        copyEmailButton.textContent = "Copy email address";
+      }, 2000);
+    } catch (error) {
+      console.error("Unable to copy email address:", error);
+      copyEmailButton.textContent = "Copy failed";
+    }
+  });
+</script>

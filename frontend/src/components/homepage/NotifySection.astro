@@ -1,13 +1,13 @@
 <section
   id="notify"
-  class="golden-notify-section relative isolate overflow-hidden border-t border-[#D4A64A]/50 px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-10"
+  class="golden-notify-section relative isolate overflow-hidden border-t border-[#D4A64A]/50 px-5 py-14 text-[var(--text-primary)] transition-colors duration-300 sm:px-8 sm:py-20 lg:px-10"
 >
   <div aria-hidden="true" class="notify-atmosphere pointer-events-none absolute inset-0"></div>
 
   <div class="relative z-10 mx-auto max-w-6xl">
     <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[.18em] text-[#FFD34D]">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-[#B7791F] dark:text-[#FFD34D]">
           PixelShrinkAI Early Access
         </p>
 
@@ -16,7 +16,7 @@
           <span class="notify-heading-accent">What's Next.</span>
         </h2>
 
-        <p class="mt-5 max-w-xl text-sm leading-7 text-[#C0CDE0] sm:text-base">
+        <p class="mt-5 max-w-xl text-sm leading-7 text-[var(--text-secondary)] sm:text-base">
           Be among the first to explore our upcoming image tools. Early
           testers will get an opportunity to try new features, share feedback
           and help us make PixelShrinkAI better before public release.
@@ -26,8 +26,8 @@
           <div class="flex items-start gap-3">
             <span class="notify-check">01</span>
             <div>
-              <h3 class="text-sm font-bold text-white">Get invited first</h3>
-              <p class="mt-1 text-xs leading-6 text-[#AEBED4]">
+              <h3 class="text-sm font-bold text-[var(--text-primary)]">Get invited first</h3>
+              <p class="mt-1 text-xs leading-6 text-[var(--text-secondary)]">
                 Receive an invitation when a new tool is ready for testing.
               </p>
             </div>
@@ -36,8 +36,8 @@
           <div class="flex items-start gap-3">
             <span class="notify-check">02</span>
             <div>
-              <h3 class="text-sm font-bold text-white">Try upcoming tools</h3>
-              <p class="mt-1 text-xs leading-6 text-[#AEBED4]">
+              <h3 class="text-sm font-bold text-[var(--text-primary)]">Try upcoming tools</h3>
+              <p class="mt-1 text-xs leading-6 text-[var(--text-secondary)]">
                 Explore new features during their early-access release.
               </p>
             </div>
@@ -46,8 +46,8 @@
           <div class="flex items-start gap-3">
             <span class="notify-check">03</span>
             <div>
-              <h3 class="text-sm font-bold text-white">Share your feedback</h3>
-              <p class="mt-1 text-xs leading-6 text-[#AEBED4]">
+              <h3 class="text-sm font-bold text-[var(--text-primary)]">Share your feedback</h3>
+              <p class="mt-1 text-xs leading-6 text-[var(--text-secondary)]">
                 Help us improve the experience before public launch.
               </p>
             </div>
@@ -63,21 +63,21 @@
           </svg>
         </div>
 
-        <p class="text-xs font-bold uppercase tracking-[.16em] text-[#FFD34D]">
+        <p class="text-xs font-bold uppercase tracking-[.16em] text-[#B7791F] dark:text-[#FFD34D]">
           Join the community
         </p>
 
-        <h3 class="mt-3 text-2xl font-extrabold text-white">
+        <h3 class="mt-3 text-2xl font-extrabold text-[var(--text-primary)]">
           Be First in Line.
         </h3>
 
-        <p class="mt-3 text-sm leading-6 text-[#B8C8E1]">
+        <p class="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
           Early access registration is coming soon. Stay tuned for the
           opportunity to join our tester community.
         </p>
 
         <div class="mt-7">
-          <label for="early-access-email" class="mb-2 block text-left text-xs font-semibold text-[#D6E0EF]">
+          <label for="early-access-email" class="mb-2 block text-left text-xs font-semibold text-[var(--text-secondary)]">
             Your email address
           </label>
 
@@ -86,7 +86,7 @@
             type="email"
             placeholder="you@example.com"
             disabled
-            class="w-full rounded-xl border border-[#D4A64A]/40 bg-[#080F1D] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none disabled:cursor-not-allowed disabled:opacity-70"
+            class="notify-email-input w-full rounded-xl border border-[#D4A64A]/40 px-4 py-3 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-70"
           />
 
           <button
@@ -98,7 +98,7 @@
           </button>
         </div>
 
-        <p class="mt-5 text-center text-[11px] leading-5 text-[#91A2BA]">
+        <p class="mt-5 text-center text-[11px] leading-5 text-[var(--text-muted)]">
           Registration is not open yet. No email addresses are collected by
           this preview.
         </p>
@@ -113,6 +113,13 @@
       radial-gradient(ellipse 55% 85% at 80% 10%, rgba(99,75,255,.13), transparent 75%),
       radial-gradient(ellipse 35% 85% at 0% 70%, rgba(37,99,235,.13), transparent 78%),
       linear-gradient(180deg, #090F1D 0%, #040A16 100%);
+  }
+
+  :root:not(.dark) .golden-notify-section {
+    background:
+      radial-gradient(ellipse 55% 85% at 80% 10%, rgba(99,75,255,.08), transparent 75%),
+      radial-gradient(ellipse 35% 85% at 0% 70%, rgba(37,99,235,.10), transparent 78%),
+      linear-gradient(180deg, #F8FAFF 0%, #E8F0FC 100%);
   }
 
   .notify-heading-accent {
@@ -133,9 +140,13 @@
     border: 1px solid rgba(220,169,65,.55);
     border-radius: 10px;
     background: rgba(255,190,55,.09);
-    color: #FFD34D;
+    color: #B7791F;
     font-size: 11px;
     font-weight: 800;
+  }
+
+  .dark .notify-check {
+    color: #FFD34D;
   }
 
   .notify-panel {
@@ -148,6 +159,16 @@
     box-shadow:
       0 0 25px rgba(255,184,55,.12),
       inset 0 1px 0 rgba(255,239,190,.16);
+    transition: background .3s ease, color .3s ease;
+  }
+
+  :root:not(.dark) .notify-panel {
+    background:
+      radial-gradient(ellipse 90% 65% at 50% 0%, rgba(255,205,104,.18), transparent 76%),
+      linear-gradient(145deg, rgba(255,255,255,.96), rgba(235,242,252,.92));
+    box-shadow:
+      0 0 25px rgba(212,160,55,.10),
+      inset 0 1px 0 rgba(255,255,255,.9);
   }
 
   .notify-panel-icon {
@@ -160,12 +181,25 @@
     border: 1px solid rgba(212,166,74,.45);
     border-radius: 16px;
     background: rgba(245,185,66,.10);
+    color: #B7791F;
+  }
+
+  .dark .notify-panel-icon {
     color: #FFD34D;
   }
 
   .notify-panel-icon svg {
     width: 25px;
     height: 25px;
+  }
+
+  .notify-email-input {
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+  }
+
+  .notify-email-input::placeholder {
+    color: var(--text-muted);
   }
 
   @media (min-width: 640px) {

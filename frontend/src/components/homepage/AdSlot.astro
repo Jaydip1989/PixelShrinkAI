@@ -1,4 +1,3 @@
-
 ---
 interface Props {
   placement?:
@@ -17,9 +16,9 @@ const isWorkspaceAd = placement.startsWith("workspace-");
 
 <section
   class:list={[
-    "homepage-ad-reserve relative isolate overflow-hidden",
-    "px-4 py-5 sm:px-6 lg:px-8",
+  "homepage-ad-reserve relative isolate overflow-hidden",
     {
+      "px-4 py-5 sm:px-6 lg:px-8": !isWorkspaceAd,
       "workspace-ad-reserve": isWorkspaceAd,
       "workspace-ad-mobile": placement === "workspace-mobile",
     },
@@ -34,9 +33,7 @@ const isWorkspaceAd = placement.startsWith("workspace-");
 
   <div
     class:list={[
-      "relative z-10 mx-auto flex items-center justify-center rounded-xl",
-      "border border-[#D4A64A]/15 bg-[#07101F]/55",
-      "shadow-[inset_0_1px_0_rgba(255,255,255,.025)]",
+      "ad-slot-panel relative z-10 mx-auto flex items-center justify-center rounded-xl",
       {
         "min-h-[112px] max-w-[1200px]":
           placement === "homepage-between-tools-and-features",
@@ -49,9 +46,7 @@ const isWorkspaceAd = placement.startsWith("workspace-");
     ]}
   >
     <!-- Reserved for approved Google AdSense code. -->
-    <span
-      class="text-[10px] font-medium uppercase tracking-[.22em] text-slate-500/65"
-    >
+    <span class="ad-slot-label text-[10px] font-medium uppercase tracking-[.22em]">
       Advertisement
     </span>
   </div>
@@ -76,8 +71,26 @@ const isWorkspaceAd = placement.startsWith("workspace-");
         transparent 78%
       ),
       linear-gradient(180deg, #030916, #040b17);
+
+    transition: background 0.3s ease;
   }
 
+  .ad-slot-panel {
+    border: 1px solid rgba(212, 166, 74, 0.15);
+    background: rgba(7, 16, 31, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .ad-slot-label {
+    color: rgba(148, 163, 184, 0.65);
+    transition: color 0.3s ease;
+  }
+
+  /* Decorative gold and blue curves */
   .ad-gold-atmosphere::before,
   .ad-gold-atmosphere::after {
     content: "";
@@ -106,27 +119,117 @@ const isWorkspaceAd = placement.startsWith("workspace-");
     filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.3));
   }
 
-  .workspace-ad-reserve {
-    padding: 0;
-    background: transparent;
+  /* =========================================
+    LIGHT THEME — HOMEPAGE ADVERTISEMENTS
+  ========================================= */
+
+  :root:not(.dark) .homepage-ad-reserve {
+    background:
+      radial-gradient(
+        ellipse 52% 100% at 50% 0%,
+        rgba(245, 185, 66, 0.13),
+        transparent 76%
+      ),
+      radial-gradient(
+        ellipse 34% 110% at 0% 50%,
+        rgba(37, 99, 235, 0.12),
+        transparent 78%
+      ),
+      radial-gradient(
+        ellipse 34% 110% at 100% 50%,
+        rgba(37, 99, 235, 0.10),
+        transparent 78%
+      ),
+      linear-gradient(180deg, #F1F6FF 0%, #E4EDFA 100%);
   }
 
+  :root:not(.dark) .ad-slot-panel {
+    border-color: rgba(180, 132, 42, 0.25);
+    background: rgba(255, 255, 255, 0.58);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  :root:not(.dark) .ad-slot-label {
+    color: rgba(71, 85, 105, 0.72);
+  }
+
+  :root:not(.dark) .ad-gold-atmosphere::before {
+    border-top-color: rgba(212, 155, 46, 0.34);
+    filter: drop-shadow(0 0 9px rgba(212, 155, 46, 0.3));
+  }
+
+  :root:not(.dark) .ad-gold-atmosphere::after {
+    border-top-color: rgba(37, 99, 235, 0.25);
+    filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.2));
+  }
+
+  /* =========================================
+    WORKSPACE ADVERTISEMENTS
+  ========================================= */
+
+  /* Remove all outer spacing around workspace ads */
+  .homepage-ad-reserve.workspace-ad-reserve {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 !important;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  /* No decorative atmosphere inside workspace ads */
   .workspace-ad-reserve .ad-gold-atmosphere {
     display: none;
   }
 
+  /* Workspace advertisement panel */
   .workspace-ad-reserve .workspace-ad-content {
+    display: flex;
     box-sizing: border-box;
-    width: 114px;
-    min-width: 114px;
-    max-width: 114px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     height: 370px;
     min-height: 300px;
-    flex: 0 0 114px;
-    border-color: rgba(212, 166, 74, 0.2);
+    margin: 0;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212, 166, 74, 0.2);
+    border-radius: 12px;
     background: rgba(34, 25, 51, 0.55);
+    box-shadow: none;
   }
 
+  /* Workspace advertisement label */
+  .workspace-ad-reserve .ad-slot-label {
+    color: rgba(148, 163, 184, 0.65);
+  }
+
+  /* Workspace advertisement — light theme */
+  :root:not(.dark) .workspace-ad-reserve .workspace-ad-content {
+    border-color: rgba(180, 132, 42, 0.25);
+    background: rgba(255, 255, 255, 0.58);
+    box-shadow: none;
+  }
+
+  :root:not(.dark) .workspace-ad-reserve .ad-slot-label {
+    color: rgba(71, 85, 105, 0.72);
+  }
+
+  /* Remove the square light-theme background around workspace ads */
+  :root:not(.dark) .homepage-ad-reserve.workspace-ad-reserve {
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* =========================================
+    RESPONSIVE
+  ========================================= */
 
   @media (max-width: 639px) {
     .homepage-ad-reserve:not(.workspace-ad-reserve) {
@@ -139,4 +242,13 @@ const isWorkspaceAd = placement.startsWith("workspace-");
       min-height: 100px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .homepage-ad-reserve,
+    .ad-slot-panel,
+    .ad-slot-label {
+      transition: none;
+    }
+  }
+
 </style>

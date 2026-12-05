@@ -6,15 +6,12 @@ import featureMountain from "../../assets/feature-mountain-gold.png";
 
 const product = [
   { label: "Image Compressor", href: "#" },
-  { label: "Image Resizer", href: "#" },
-  { label: "Crop Images", href: "#" },
   { label: "Format Converter", href: "#" },
 ];
 const company = [
   { label: "About", href: "#about" },
   { label: "Roadmap", href: "#roadmap" },
   { label: "Contact", href: "#contact" },
-  { label: "Blog", href: "#" },
 ];
 const legal = [
   { label: "Privacy Policy", href: "#privacy-policy" },
@@ -22,13 +19,11 @@ const legal = [
 ];
 
 const support = [
-  { label: "FAQ", href: "#" },
-  { label: "Changelog", href: "#" },
-  { label: "Status", href: "#" },
+  { label: "FAQ", href: "#faq" },
 ];
 ---
 
-<footer class="golden-footer relative isolate overflow-hidden border-t border-[#D4A64A]/65 pt-10 pb-6 text-white">
+<footer class="golden-footer relative isolate overflow-hidden border-t border-[#D4A64A]/65 pt-10 pb-6 text-[var(--text-primary)] transition-colors duration-300">
   <div aria-hidden="true" class="footer-mountain-art pointer-events-none absolute inset-x-0 bottom-0">
     <img src={featureMountain.src} alt="" loading="lazy" decoding="async" />
   </div>
@@ -166,9 +161,9 @@ const support = [
     <h3>10. Contact</h3>
     <p>
       For privacy questions or requests, email:
-      <a href="mailto:hello@pixelshrinkai.com"> hello@pixelshrinkai.com</a>.
+      hello@pixelshrinkai.com.
     </p>
-    <p>PixelShrinkAI · Mira-Bhayandar, Maharashtra, India</p>
+    <p>PixelShrinkAI</p>
   </div>
 </dialog>
 
@@ -260,7 +255,90 @@ const support = [
     <h3>10. Contact</h3>
     <p>
       For questions about these Terms, email:
-      <a href="mailto:hello@pixelshrinkai.com"> hello@pixelshrinkai.com</a>.
+      hello@pixelshrinkai.com.
+    </p>
+  </div>
+</dialog>
+
+<dialog
+  id="faq-dialog"
+  aria-labelledby="faq-title"
+  class="legal-dialog"
+>
+  <div class="legal-dialog-header">
+    <h2 id="faq-title">Frequently Asked Questions</h2>
+    <button
+      type="button"
+      class="legal-dialog-close"
+      aria-label="Close Frequently Asked Questions"
+      data-close-legal
+    >
+    </button>
+  </div>
+
+  <div class="legal-dialog-content">
+    <h3>1. What is PixelShrinkAI?</h3>
+    <p>
+      PixelShrinkAI provides online tools to compress and convert images
+      through a simple, easy-to-use interface.
+    </p>
+
+    <h3>2. Do I need to create an account?</h3>
+    <p>
+      No. You can use the available tools without creating an account
+      or signing up.
+    </p>
+
+    <h3>3. Which image formats are supported?</h3>
+    <p>
+      Supported formats depend on the selected tool. The available
+      formats are displayed in the relevant tool interface before
+      processing your file.
+    </p>
+
+    <h3>4. Does image compression affect quality?</h3>
+    <p>
+      Compression can affect image quality depending on the compression
+      method and settings. Review the resulting image before using it.
+    </p>
+
+    <h3>5. Does converting an image improve its original quality?</h3>
+    <p>
+      No. Conversion changes the image format but cannot restore
+      image information that was already lost in the original file.
+    </p>
+
+    <h3>6. Are my uploaded files stored permanently?</h3>
+    <p>
+      PixelShrinkAI does not intentionally retain submitted files as
+      a permanent user file library. Some operations may use temporary
+      processing files. Please refer to our Privacy Policy for details.
+    </p>
+
+    <h3>7. Are my images shared with anyone?</h3>
+    <p>
+      Your submitted images are processed to provide the requested
+      service and are not used for advertising. See our Privacy Policy
+      for further information about processing and infrastructure.
+    </p>
+
+    <h3>8. Can I use PixelShrinkAI on mobile devices?</h3>
+    <p>
+      Yes. PixelShrinkAI is designed to work across desktop, tablet
+      and mobile devices.
+    </p>
+
+    <h3>9. What should I do if a conversion fails?</h3>
+    <p>
+      Check that your file is supported and try again. If the problem
+      continues, contact us at hello@pixelshrinkai.com with a
+      description of the issue.
+    </p>
+
+    <h3>10. How can I contact PixelShrinkAI?</h3>
+    <p>
+      For questions, feedback or support, email us at
+      hello@pixelshrinkai.com.
     </p>
   </div>
 </dialog>
@@ -272,7 +350,7 @@ const support = [
     if (!(target instanceof Element)) return;
 
     const legalLink = target.closest(
-      'a[href="#privacy-policy"], a[href="#terms-conditions"]',
+      'a[href="#privacy-policy"], a[href="#terms-conditions"], a[href="#faq"]',
     );
 
     if (legalLink) {
@@ -286,6 +364,9 @@ const support = [
         case "#terms-conditions":
           dialogId = "terms-conditions-dialog";
           break;
+        case "#faq":
+          dialogId = "faq-dialog";
+          break;
       }
 
       const dialog = dialogId
@@ -296,7 +377,6 @@ const support = [
         event.preventDefault();
         dialog.showModal();
       }
-
       return;
     }
 
@@ -314,16 +394,97 @@ const support = [
 
 <style>
 .golden-footer {
- background:
-  linear-gradient(180deg,rgba(5,12,25,.99) 0%,rgba(5,12,25,.90) 32%,rgba(3,9,22,.48) 68%,rgba(3,9,22,.30) 100%),
-  radial-gradient(ellipse 52% 64% at 10% 0%,rgba(255,178,47,.14),transparent 76%),
-  radial-gradient(ellipse 48% 72% at 100% 18%,rgba(37,99,235,.16),transparent 78%),
-  linear-gradient(180deg,#07101F 0%,#030916 100%);
- box-shadow:inset 0 18px 52px rgba(255,179,50,.045);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5,12,25,.99) 0%,
+      rgba(5,12,25,.90) 32%,
+      rgba(3,9,22,.48) 68%,
+      rgba(3,9,22,.30) 100%
+    ),
+    radial-gradient(
+      ellipse 52% 64% at 10% 0%,
+      rgba(255,178,47,.14),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 72% at 100% 18%,
+      rgba(37,99,235,.16),
+      transparent 78%
+    ),
+    linear-gradient(180deg,#07101F 0%,#030916 100%);
+
+  box-shadow: inset 0 18px 52px rgba(255,179,50,.045);
+  transition: background .3s ease, color .3s ease;
 }
-.footer-mountain-art {z-index:0;height:clamp(340px,43vw,540px);overflow:hidden;opacity:.96;}
-.footer-mountain-art::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07101F 0%,rgba(7,16,31,.88) 8%,rgba(7,16,31,.35) 35%,rgba(3,9,22,.08) 72%,rgba(3,9,22,.25) 100%);}
-.footer-mountain-art img {display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;mix-blend-mode:screen;opacity:.95;}
+
+/* Light theme */
+:root:not(.dark) .golden-footer {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(241,246,255,.97) 0%,
+      rgba(230,239,252,.88) 32%,
+      rgba(224,235,250,.62) 68%,
+      rgba(213,228,248,.50) 100%
+    ),
+    radial-gradient(
+      ellipse 52% 64% at 10% 0%,
+      rgba(255,190,75,.20),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 72% at 100% 18%,
+      rgba(37,99,235,.13),
+      transparent 78%
+    ),
+    linear-gradient(180deg,#F5F8FF 0%,#DCE9FA 100%);
+
+  box-shadow: inset 0 18px 52px rgba(255,179,50,.06);
+}
+
+.footer-mountain-art {
+  z-index: 0;
+  height: clamp(340px,43vw,540px);
+  overflow: hidden;
+  opacity: .96;
+}
+
+.footer-mountain-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #07101F 0%,
+    rgba(7,16,31,.88) 8%,
+    rgba(7,16,31,.35) 35%,
+    rgba(3,9,22,.08) 72%,
+    rgba(3,9,22,.25) 100%
+  );
+}
+
+/* Light-theme mountain overlay */
+:root:not(.dark) .footer-mountain-art::after {
+  background: linear-gradient(
+    180deg,
+    rgba(241,246,255,.98) 0%,
+    rgba(231,240,253,.75) 18%,
+    rgba(225,237,252,.30) 40%,
+    rgba(225,237,252,.04) 70%,
+    rgba(210,226,247,.12) 100%
+  );
+}
+
+.footer-mountain-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  mix-blend-mode: screen;
+  opacity: .95;
+}
 .footer-gold-atmosphere::before,.footer-gold-atmosphere::after {content:"";position:absolute;pointer-events:none;border-radius:50%;}
 .footer-gold-atmosphere::before {
   left: -18%;
@@ -355,6 +516,40 @@ const support = [
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
 }
 
+/* Light theme - Legal and FAQ dialogs */
+:root:not(.dark) .legal-dialog {
+  color: #1e293b;
+  background: #f8fafc;
+  border-color: rgba(180, 130, 35, 0.55);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.20);
+}
+
+:root:not(.dark) .legal-dialog-header {
+  background: #f8fafc;
+  border-bottom-color: rgba(180, 130, 35, 0.25);
+}
+
+:root:not(.dark) .legal-dialog-header h2 {
+  color: #94640c;
+}
+
+:root:not(.dark) .legal-dialog-close {
+  color: #334155;
+  border-color: rgba(51, 65, 85, 0.25);
+}
+
+:root:not(.dark) .legal-dialog-close:hover {
+  color: #94640c;
+  border-color: rgba(148, 100, 12, 0.65);
+}
+
+:root:not(.dark) .legal-dialog-content h3 {
+  color: #94640c;
+}
+
+:root:not(.dark) .legal-dialog-content a {
+  color: #94640c;
+}
 
 .legal-dialog::backdrop {
   background: rgba(2, 6, 18, 0.78);
