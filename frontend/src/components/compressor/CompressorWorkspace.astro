@@ -50,16 +50,21 @@ import WorkspaceFooter from "./WorkspaceFooter.astro";
     "[data-compressor-intro]",
   );
 
+  function showCompressorWorkspace() {
+    if (!workspace || !intro) return;
+
+    workspace.hidden = false;
+    intro.hidden = true;
+  }
+
   window.addEventListener("pixelshrinkai:tool-state", (event) => {
     const customEvent = event as CustomEvent<{ step: string }>;
     const step = customEvent.detail?.step;
 
     if (!workspace || !intro) return;
 
-    // Reveal the existing workspace after an image is selected.
-    const hasSelectedImage = step !== "upload";
-
-    workspace.hidden = !hasSelectedImage;
-    intro.hidden = hasSelectedImage;
+    if (step !== "upload") {
+      showCompressorWorkspace();
+    }
   });
 </script>
