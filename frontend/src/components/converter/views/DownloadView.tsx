@@ -130,12 +130,9 @@ export default function DownloadView({
                 >
                     Ready to download
                 </p>
-
-
                 <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                     Conversion Complete
                 </h2>
-
                 <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
                     Your file has been converted to {" "}
                     <span className="font-semibold text-slate-700 dark:text-slate-200">
@@ -322,8 +319,6 @@ export default function DownloadView({
                     </svg>
                     Download Converted File
                 </button>
-
-
                 <button
                     type="button"
                     onClick={onSelectAnother}

@@ -55,7 +55,7 @@ export default function PreviewView({
                 "
             >
                 {selectedFile.previewUrl ? (
-                    <img 
+                    <img
                         src={selectedFile.previewUrl}
                         alt={selectedFile.name}
                         className="
@@ -92,9 +92,9 @@ export default function PreviewView({
                                 <path
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    d="M7 3h7l5 5v13H7a2 2 0 01-2-2V5a2 2 0 012-2z" 
+                                    d="M7 3h7l5 5v13H7a2 2 0 01-2-2V5a2 2 0 012-2z"
                                 />
-                                <path 
+                                <path
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
                                     d="M14 3v6h5"
@@ -150,11 +150,10 @@ export default function PreviewView({
                     </div>
                 </div>
             </div>
-
             {/* Conversion Information */}
             <div
                 className="
-                    relative mt-4 overflow-hidden 
+                    relative mt-4 overflow-hidden
                     rounded-2xl border border-blue-100
                     bg-blue-50/70 p-4 sm:p-5
                     dark:border-blue-900/40
@@ -181,7 +180,7 @@ export default function PreviewView({
                             stroke="currentColor"
                             strokeWidth={1.8}
                         >
-                            <path 
+                            <path
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                                 d="M7 7h10m0 0-3-3m3 3-3 3M17 17H7m0 0 3 3m-3-3 3-3"
@@ -217,7 +216,6 @@ export default function PreviewView({
                     </span>
                 </div>
             </div>
-
             {/* Actions */}
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <button
@@ -246,8 +244,6 @@ export default function PreviewView({
                 >
                     Convert to {conversion.outputLabel}
                 </button>
-
-                
                 <button
                     type="button"
                     onClick={onSelectAnother}
@@ -276,9 +272,7 @@ export default function PreviewView({
                 >
                     Select Another File
                 </button>
-
             </div>
         </div>
     );
 }
-

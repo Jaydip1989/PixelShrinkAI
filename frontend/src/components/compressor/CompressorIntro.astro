@@ -1,0 +1,116 @@
+---
+const conversionGroups = [
+  {
+    title: "Vector",
+    description: "Turn common raster images into scalable SVG graphics.",
+    accent: "border-yellow-400/40 bg-yellow-50/70 dark:bg-yellow-400/5",
+    badge: "text-yellow-700 bg-yellow-100 dark:text-yellow-300 dark:bg-yellow-400/10",
+    routes: ["JPEG / JPG → SVG", "PNG → SVG", "WEBP → SVG"],
+  },
+  {
+    title: "PDF",
+    description: "Create a PDF document from your image.",
+    accent: "border-red-400/40 bg-red-50/70 dark:bg-red-400/5",
+    badge: "text-red-700 bg-red-100 dark:text-red-300 dark:bg-red-400/10",
+    routes: ["JPEG / JPG → PDF", "PNG → PDF", "WEBP → PDF"],
+  },
+  {
+    title: "Document",
+    description: "Convert an SVG graphic into a PDF document.",
+    accent: "border-orange-400/40 bg-orange-50/70 dark:bg-orange-400/5",
+    badge: "text-orange-700 bg-orange-100 dark:text-orange-300 dark:bg-orange-400/10",
+    routes: ["SVG → PDF"],
+  },
+  {
+    title: "Modern image",
+    description: "Convert popular image formats to AVIF.",
+    accent: "border-green-400/40 bg-green-50/70 dark:bg-green-400/5",
+    badge: "text-green-700 bg-green-100 dark:text-green-300 dark:bg-green-400/10",
+    routes: ["JPEG / JPG → AVIF", "PNG → AVIF", "WEBP → AVIF"],
+  },
+  {
+    title: "AVIF export",
+    description: "Choose the image format you want from an AVIF source.",
+    accent: "border-pink-400/40 bg-pink-50/70 dark:bg-pink-400/5",
+    badge: "text-pink-700 bg-pink-100 dark:text-pink-300 dark:bg-pink-400/10",
+    routes: ["AVIF → JPG", "AVIF → PNG", "AVIF → WEBP"],
+  },
+];
+---
+
+<section
+  aria-labelledby="converter-intro-title"
+  class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10"
+>
+  <div class="mx-auto max-w-3xl text-center">
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
+      PixelShrinkAI Converter
+    </p>
+    <h2
+      id="converter-intro-title"
+      class="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl"
+    >
+      Convert images into the formats you need
+    </h2>
+    <p class="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300 sm:text-base">
+      Choose a supported conversion, upload your image, review the result, and download
+      the converted file. The available options update to match the format of your image.
+    </p>
+  </div>
+
+  <!--
+    Responsive conversion cards:
+    phones: one column
+    smaller tablets: two columns
+    iPad Pro / desktop: three columns
+  -->
+  <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {conversionGroups.map((group) => (
+      <article class={`min-w-0 rounded-2xl border p-4 sm:p-5 ${group.accent}`}>
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">{group.title}</h3>
+          <span class={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold ${group.badge}`}>
+            {group.routes.length} {group.routes.length === 1 ? "route" : "routes"}
+          </span>
+        </div>
+        <p class="mt-2 min-h-10 text-xs leading-5 text-slate-600 dark:text-slate-300">
+          {group.description}
+        </p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {group.routes.map((route) => (
+            <li class="max-w-full rounded-lg border border-slate-200/80 bg-white/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200">
+              {route}
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  <div class="mt-6 rounded-2xl border border-slate-200 bg-white/70 p-4 dark:border-slate-700 dark:bg-slate-900/50 sm:p-5">
+    <h3 class="text-sm font-bold text-slate-900 dark:text-white">How the converter works</h3>
+    <ol class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <li class="flex min-w-0 gap-3">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700 dark:bg-blue-400/15 dark:text-blue-300">1</span>
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Upload an image</p>
+          <p class="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">Select a supported file or drag it into the converter.</p>
+        </div>
+      </li>
+      <li class="flex min-w-0 gap-3">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-300">2</span>
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Choose a format</p>
+          <p class="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">Review the compatible output options for your image.</p>
+        </div>
+      </li>
+      <li class="flex min-w-0 gap-3 sm:col-span-1">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pink-100 text-sm font-bold text-pink-700 dark:bg-pink-400/15 dark:text-pink-300">3</span>
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Preview and download</p>
+          <p class="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">Check the converted output, then download your file.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

@@ -1,31 +1,65 @@
 ---
 import WorkspaceHeader from "./WorkspaceHeader.astro";
 import CompressorHero from "./CompressorHero";
+import CompressorIntro from "./CompressorIntro.astro";
 import WorkspaceFooter from "./WorkspaceFooter.astro";
 ---
 
-<section
-  aria-label="Image compressor workspace"
-  class="
-    relative
-    mx-auto
-    w-full
-    max-w-275
-    overflow-hidden
-    rounded-4xl
-    border
-    border-[var(--border-default)]
-    bg-[var(--surface-primary)]
-    text-[var(--text-primary)]
-    shadow-[var(--shadow-premium)]
-    backdrop-blur-sm
-    transition-all
-    duration-300
-  "
->
-  <WorkspaceHeader />
+<div class="w-full">
+  <!-- Initial Compressor introduction -->
+  <div data-compressor-intro>
+    <CompressorIntro />
+  </div>
 
-  <CompressorHero client:load />
+  <!-- Existing Compressor workspace -->
+  <div data-compressor-workspace hidden>
+    <section
+      aria-label="Image compressor workspace"
+      class="
+        relative
+        mx-auto
+        w-full
+        max-w-275
+        overflow-hidden
+        rounded-4xl
+        border
+        border-[var(--border-default)]
+        bg-[var(--surface-primary)]
+        text-[var(--text-primary)]
+        shadow-[var(--shadow-premium)]
+        backdrop-blur-sm
+        transition-all
+        duration-300
+      "
+    >
+      <WorkspaceHeader />
 
-  <WorkspaceFooter />
-</section>
+      <CompressorHero client:load />
+
+      <WorkspaceFooter />
+    </section>
+  </div>
+</div>
+
+<script>
+  const workspace = document.querySelector<HTMLElement>(
+    "[data-compressor-workspace]",
+  );
+
+  const intro = document.querySelector<HTMLElement>(
+    "[data-compressor-intro]",
+  );
+
+  window.addEventListener("pixelshrinkai:tool-state", (event) => {
+    const customEvent = event as CustomEvent<{ step: string }>;
+    const step = customEvent.detail?.step;
+
+    if (!workspace || !intro) return;
+
+    // Reveal the existing workspace after an image is selected.
+    const hasSelectedImage = step !== "upload";
+
+    workspace.hidden = !hasSelectedImage;
+    intro.hidden = hasSelectedImage;
+  });
+</script>
