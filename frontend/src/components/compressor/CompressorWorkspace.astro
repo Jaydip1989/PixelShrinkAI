@@ -1,3 +1,4 @@
+
 ---
 import WorkspaceHeader from "./WorkspaceHeader.astro";
 import CompressorHero from "./CompressorHero";
@@ -63,6 +64,7 @@ import WorkspaceFooter from "./WorkspaceFooter.astro";
 
     if (!workspace || !intro) return;
 
+    // Reveal the workspace only after an image has been selected.
     if (step !== "upload") {
       showCompressorWorkspace();
     }
