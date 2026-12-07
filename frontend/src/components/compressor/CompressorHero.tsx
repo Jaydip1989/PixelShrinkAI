@@ -1,23 +1,41 @@
-import { useLayoutEffect } from "preact/hooks";
+import { useEffect, useLayoutEffect } from "preact/hooks";
 import { useImageTool } from "./hooks/useImageTool";
 import WorkspaceBody from "./WorkspaceBody";
 
 export default function CompressorHero() {
   const {
     step,
-    setStep,
     image,
     compressedImage,
     error,
     settings,
     setSettings,
-    isCompressing,
     fileInputRef,
     selectImage,
     handleFileChange,
-    compressImage
+    compressImage,
   } = useImageTool();
 
+  // Open the existing image-selection dialog from CompressorIntro.
+  useEffect(() => {
+  const handleOpenCompressor = () => {
+    selectImage();
+  };
+
+  window.addEventListener(
+    "pixelshrinkai:open-compressor",
+    handleOpenCompressor,
+  );
+
+  return () => {
+    window.removeEventListener(
+      "pixelshrinkai:open-compressor",
+      handleOpenCompressor,
+    );
+  };
+}, [selectImage]);
+
+  // Keep the existing workspace state notification.
   useLayoutEffect(() => {
     window.dispatchEvent(
       new CustomEvent("pixelshrinkai:tool-state", {
@@ -26,19 +44,18 @@ export default function CompressorHero() {
     );
   }, [step]);
 
-
   return (
     <>
       <WorkspaceBody
         step={step}
         image={image}
-        compressedImage = {compressedImage}
+        compressedImage={compressedImage}
         error={error}
         settings={settings}
         setSettings={setSettings}
         selectImage={selectImage}
         handleFileChange={handleFileChange}
-        compressImage = {compressImage}
+        compressImage={compressImage}
       />
 
       <input
