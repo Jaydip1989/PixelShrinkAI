@@ -57,3 +57,9 @@ backend/python/.backend-test-venv/
 backend/python/benchmarks/
 # Local CMYK diagnostic tests
 /tests/
+
+
+# Local development files - PixelShrinkAI
+/frontend/PixelShrinkAI Image Compressor Dashboard.png
+/frontend/src/components/converter/ConverterIntro.astro
+/frontend/src/components/tools/ToolController.copy.tsx
